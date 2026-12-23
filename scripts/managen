@@ -170,7 +170,8 @@ sub printdesc {
 
     if($manpage) {
         for my $d (@desc) {
-            print $d;
+            chomp $d;
+            print "$d\n";
         }
     }
     else {
@@ -930,7 +931,7 @@ sub single {
                 if($manpage) {
                     # convert single backslashes to doubles for nroff
                     $e =~ s/\\/\\\\/g;
-                    $sep = "\\\\\n";
+                    $sep = "\\\\";
                     $prefix = "";
                 }
                 else {
@@ -963,7 +964,7 @@ sub single {
             }
             printdesc($manpage, 2, @ex);
         }
-        print "\n.fi\n" if($manpage);
+        print ".fi\n" if($manpage);
     }
     if($added) {
         push @foot, added($standalone, $added);
